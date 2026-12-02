@@ -1,4 +1,10 @@
-from us_visa.pipline.training_pipeline import TrainPipeline
+"""Run the training pipeline. Kept as the original entry-point name."""
 
-obj = TrainPipeline()
-obj.run_pipeline()
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from us_visa.pipeline.training_pipeline import TrainPipeline
+
+if __name__ == "__main__":
+    TrainPipeline().run_pipeline()

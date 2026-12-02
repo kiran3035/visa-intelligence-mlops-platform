@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "us-visa"
+version = "1.0.0"
+description = "End-to-end machine learning and MLOps platform for historical US visa application classification."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Kiran Kumar Reddy" }]
+keywords = ["mlops", "machine-learning", "visa", "fastapi", "evidently"]
+dependencies = [
+  "numpy==1.26.4",
+  "pandas==2.2.3",
+  "scikit-learn==1.5.2",
+  "imbalanced-learn==0.12.4",
+  "evidently==0.4.40",
+  "pymongo==4.18.3",
+  "boto3==1.35.76",
+  "fastapi==0.115.6",
+  "uvicorn==0.32.1",
+  "jinja2==3.1.6",
+  "python-multipart==0.0.31",
+  "PyYAML==6.0.2",
+  "dill==0.3.9",
+  "certifi==2026.10.18",
+  "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "ruff==0.8.4",
+  "mypy==1.13.0",
+  "httpx==0.28.1",
+  "bandit==1.8.0",
+  "pip-audit==2.7.3",
+  "pre-commit==4.0.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["us_visa*"]
+exclude = ["tests*", "notebooks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["us_visa", "app"]
+omit = ["us_visa/pipline/*"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", ".venv", "artifact", "logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"app.py" = ["E402"]
+"demo.py" = ["E402"]
+"scripts/train.py" = ["E402"]
+"scripts/import_csv_to_mongo.py" = ["E402"]
+"tests/**" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = false
+packages = ["us_visa"]
+exclude = ["notebooks", "tests", "build", ".venv"]

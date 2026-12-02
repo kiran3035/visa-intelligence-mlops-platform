@@ -1,42 +1,53 @@
-from us_visa.configuration.mongo_db_connection import MongoDBClient
-from us_visa.constants import DATABASE_NAME
-from us_visa.exception import USvisaException
-import pandas as pd
-import sys
-from typing import Optional
-import numpy as np
+"""Read the visa collection from MongoDB."""
 
+from __future__ import annotations
+
+import sys
+
+import pandas as pd
+
+from us_visa.configuration.mongo_db_connection import MongoDBClient
+from us_visa.constants import TARGET_COLUMN, database_name
+from us_visa.exception import USvisaException
+from us_visa.logger import logging
 
 
 class USvisaData:
-    """
-    This class help to export entire mongo db record as pandas dataframe
-    """
+    """Export a MongoDB collection as a dataframe."""
 
-    def __init__(self):
-        """
-        """
+    def __init__(self, database: str | None = None) -> None:
         try:
-            self.mongo_client = MongoDBClient(database_name=DATABASE_NAME)
-        except Exception as e:
-            raise USvisaException(e,sys)
-        
+            self.mongo_client = MongoDBClient(database_name=database or database_name())
+        except Exception as exc:
+            raise USvisaException(exc, sys) from exc
 
-    def export_collection_as_dataframe(self,collection_name:str,database_name:Optional[str]=None)->pd.DataFrame:
+    def export_collection_as_dataframe(
+        self,
+        collection_name: str,
+        database_name: str | None = None,
+    ) -> pd.DataFrame:
+        """Return every document in ``collection_name`` with ``_id`` removed."""
         try:
-            """
-            export entire collectin as dataframe:
-            return pd.DataFrame of collection
-            """
             if database_name is None:
                 collection = self.mongo_client.database[collection_name]
             else:
-                collection = self.mongo_client[database_name][collection_name]
+                client = self.mongo_client.client
+                if client is None:
+                    raise RuntimeError("MongoDB client is not connected.")
+                collection = client[database_name][collection_name]
 
-            df = pd.DataFrame(list(collection.find()))
-            if "_id" in df.columns.to_list():
-                df = df.drop(columns=["_id"], axis=1)
-            df.replace({"na":np.nan},inplace=True)
-            return df
-        except Exception as e:
-            raise USvisaException(e,sys)
+            records = list(collection.find())
+            if not records:
+                raise RuntimeError(
+                    f"Collection '{collection_name}' is empty or does not exist."
+                )
+            dataframe = pd.DataFrame(records)
+            if "_id" in dataframe.columns:
+                dataframe = dataframe.drop(columns=["_id"])
+            dataframe = dataframe.mask(dataframe.eq("na"))
+            if TARGET_COLUMN not in dataframe.columns:
+                raise RuntimeError(f"Exported data is missing {TARGET_COLUMN}.")
+            logging.info("Exported %s rows from %s", len(dataframe), collection_name)
+            return dataframe
+        except Exception as exc:
+            raise USvisaException(exc, sys) from exc

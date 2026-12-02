@@ -3,131 +3,175 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>US Visa Prediction</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css')}}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <title>Visa Intelligence — ML Prediction Platform</title>
+    <meta name="description" content="Educational classifier for historical US employment-visa petition outcomes.">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
   </head>
   <body>
-    <nav class="navbar navbar-light bg-light static-top">
-        <div class="container-fluid">
-           <!-- <a class="navbar-brand" href="https://ineuron.ai"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIkAAAAlCAMAAABBJDpuAAAAVFBMVEX/fgD/iQA7NzIyMjMnNYInNYEnNYInNYEzMzInNYQnNYETJzsnNYIwN1wxMjNoTis4O1YrNm0xOF47PE9DP0dEQEVpTVkAJJ4nNYEOLJHJbiAzMzOmmmHRAAAAFnRSTlOh/vu+986oen9fP2UqEzQkFAIDAAEEILVBJQAAA3FJREFUWMPNmO2WoyAMQG0VBARtdVRs3/89NwkgaF1rd2aOm18tIrnkgwSz7n+R7LcV1ELkeS7E7VySRlyfQXJhTiO55c+liP4cEuH1X8E7gaV+S3Jv2zYZ/Vr+/Sdx2vP6doc/fSPcf/GOpLSFVXFUW8t+giRP47TOd60yk1hbxIhSP0ACKPWrvw7YBIT/lcQY84G3Wk17ugWQfg5UsQJpjflKSLQi7xTWyk0SXTJ4VnB5D1yccxmp4Z+mX5KGNS+SPXVNll0ulyxL0wYmloBB6zL/MpCoAgjAJiUM6w0SboMwPUdRogvNKcNM3smFdRvEcJJkKcflQa+X0pNIfBGW0zKqjyQtw4VLKQlI7ZLgdrRNSZDjMQx2GB4pCkxkCrfGWUTJ0Egan6muCHgJCUwtnCk0mrJ9Q8K5LUqtdSfynkAedhynaRqngVDaXLiJEAzkFkM71IuIlWRYtSQpbXSZDvQ7JPCei9brs+oaABkn74LRIkpFaVxGnzjvIxTYREOoEwn5r01JTDRTcO87Eu3zNUeTPKZpjrIRrNIDCjzALbPk7LJMIokOEQu2K7yKQAKvFDF9pVe0R+LGb7h1MMkw2ijjA/1zhSfSphvEAChXJEhAqwYStIJWXnTpvbdH4hTUwSQ2JRmQpILDLYbB7J41SYiLcNozu5Z3JMo7RxBJahI7WSRByCMkqJt9hySESbVJcvmARJGFExJmdBSl2oM2+T4JLWfgaGFptizlPUm1FydHSdyZ7UnS4ySph2kS0kJrkvr5NJg7dnrJnfxgxPozRPGtkyPNOxtaiDvbIAF9L+5B5zTI2BwlwXmM+U3zReav3o0F8oUEFFZ42McDZYomOUziFmezgWyo251Uc1nyKJol7URCEvIYUEbHYaEGQi9C9egwCdVfHwiaajfjKMUcHcRacCylhWJbJDfq47EEDhYqoIWjHnwDXZPpPiChPQelLU+Cbm4w50FmYgkvFwpiWwCC/Um/SLcNElOC9RVj6qWpCiEMvRUK4zLpdKmPw8rVldy/qxjn60wLrVLWJIPLiZJRr3fsvnOHPvare+lB93tb37T20D82jqOt+zNuXhuNvNhp7X+PpHb3rvV9R5xjE2SpyCN9ffQO+GtWIZr5Xnytz4gTMIRYfys47/uJEXny/aQ/95tSUwmU+uRvSp/IHzQqZYpYrQmxAAAAAElFTkSuQmCC" /></a> -->
-        </div>
-     </nav>
-    <section>
-        <div class="container-fluid">
-            <div class="container">
-                <form action="/" method="post">
-                    <legend>US Visa approval Form</legend>
-                    <div class="mb-3">
-                        <label for="continent" >continent</label>
-                        <select class="form-control" id="continent" name="continent" placeholder="Continent" required="required">
-                          <option value="" disabled selected>Select Continent</option>
-                          <option>Asia</option>
-                          <option>Africa</option>
-                          <option>North America</option>
-                          <option>Europe</option>
-                          <option>South America</option>
-                          <option>Oceania</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="education_of_employee">Education of employee</label>
-                        <select class="form-control" id="education_of_employee" name="education_of_employee" placeholder="Education" required="required">
-                            <option value="" disabled selected>Select Education</option>
-                            <option>High School</option>
-                            <option>Master's</option>
-                            <option>Bachelor's</option>
-                            <option>Doctorate</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="has_job_experience">Has Job Experience</label>
-                        <select class="form-control" id="has_job_experience" name="has_job_experience" placeholder="Has Experience" required="required">
-                            <option value="" disabled selected>Has Experience</option>
-                            <option>N</option>
-                            <option>Y</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="requires_job_training">Requires Job Training</label>
-                        <select class="form-control" id="requires_job_training" name="requires_job_training" placeholder="Training required" required="required">
-                            <option value="" disabled selected>Required Training</option>
-                            <option>N</option>
-                            <option>Y</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="no_of_employees">Number of Employees</label>
-                        <input type="number" class="form-control" id="no_of_employees" name="no_of_employees" min="14500" max="40000" placeholder="select between 15000 to 40000" required="required">
-                      </div>
-                      
-                      <div class="mb-3">
-                        <label for="region_of_employment">Select Region</label>
-                        <select class="form-control" id="region_of_employment" name="region_of_employment" placeholder="Region" required="required">
-                          <option value="" disabled selected>Region</option>
-                          <option>West</option>
-                          <option>Northeast</option>
-                          <option>South</option>
-                          <option>Midwest</option>
-                          <option>Island</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="prevailing_wage">Prevailing Wage</label>
-                        <input type="number" class="form-control" id="prevailing_wage" name="prevailing_wage" min="600" max="70000" placeholder="select between 700 to 7000" required="required">
-                      </div>
+    <a class="skip-link" href="#application-form">Skip to the application form</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <p class="wordmark">Visa Intelligence</p>
+        <h1>ML Prediction Platform</h1>
+        <p class="lede">Historical classification of EasyVisa petition outcomes. The model predicts Certified or Denied. It does not issue a visa decision.</p>
+      </div>
+    </header>
 
+    <main class="layout">
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Petition features</h2>
+        <p class="panel-copy">Fields follow the EasyVisa columns used in training. Wage is kept in the unit you select. It is not converted to a yearly amount.</p>
 
-        
-                      <div class="mb-3">
-                        <label for="unit_of_wage">Contract Tenure</label>
-                        <select class="form-control" id="unit_of_wage" name="unit_of_wage" placeholder="Contract tenure" required="required">
-                            <option value="" disabled selected>Contract Tenure</option>
-                            <option>Hour</option>
-                            <option>Year</option>
-                            <option>Week</option>
-                            <option>Month</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="full_time_position">Full or Part Time</label>
-                        <select class="form-control" id="full_time_position" name="full_time_position" placeholder="Full Time" required="required">
-                            <option value="" disabled selected>Full Time</option>
-                            <option>Y</option>
-                            <option>N</option>
-                        </select>
-                      </div>
-        
-                      <div class="mb-3">
-                        <label for="company_age">Age of the company</label>
-                        <input type="number" class="form-control" id="company_age" name="company_age" min="15" max="180" placeholder="select between 10 to 180" required="required">
-                      </div>
-        
-                        <input class="btn btn-primary" type="submit" value="Predict Visa-Status" required />
-                    </div>
-                    
-                </form>
-            </div>
-            <div class="text-center text-black">
-                <h2 class="display-4 fw-bolder">Visa Prediction Status: {{context}} </h2>
-            </div>
+        {% if errors %}
+        <div class="banner banner-error" role="alert">
+          <p>The application could not be scored.</p>
+          <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
         </div>
-    </section>
-    <script src="https://code.jquery.com/jquery-3.2.1.js"></script>
-    <script type="text/javascript">
-        $(".input").focus(function(){
-            $(this).parent().addClass("focus");
-        }).blur(function(){
-            if($(this).val() === ''){
-                $(this).parent().removeClass("focus");
-            }
-        })
+        {% endif %}
+
+        <form id="application-form" action="/" method="post" novalidate>
+          <fieldset>
+            <legend>Applicant background</legend>
+
+            <div class="field">
+              <label for="continent">Continent</label>
+              <p id="continent-help" class="hint">Continent of the employee in the source record.</p>
+              <select id="continent" name="continent" aria-describedby="continent-help" required>
+                <option value="" {% if not form.continent %}selected{% endif %} disabled>Select a continent</option>
+                {% for option in ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"] %}
+                <option value="{{ option }}" {% if form.continent == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="education_of_employee">Education of employee</label>
+              <p id="education-help" class="hint">Highest education level recorded for the employee.</p>
+              <select id="education_of_employee" name="education_of_employee" aria-describedby="education-help" required>
+                <option value="" {% if not form.education_of_employee %}selected{% endif %} disabled>Select education</option>
+                {% for option in ["High School", "Bachelor's", "Master's", "Doctorate"] %}
+                <option value="{{ option }}" {% if form.education_of_employee == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="choice-row">
+              <div class="field">
+                <label for="has_job_experience">Job experience</label>
+                <select id="has_job_experience" name="has_job_experience" required>
+                  <option value="" {% if not form.has_job_experience %}selected{% endif %} disabled>Select</option>
+                  <option value="Y" {% if form.has_job_experience == "Y" %}selected{% endif %}>Yes</option>
+                  <option value="N" {% if form.has_job_experience == "N" %}selected{% endif %}>No</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="requires_job_training">Requires job training</label>
+                <select id="requires_job_training" name="requires_job_training" required>
+                  <option value="" {% if not form.requires_job_training %}selected{% endif %} disabled>Select</option>
+                  <option value="Y" {% if form.requires_job_training == "Y" %}selected{% endif %}>Yes</option>
+                  <option value="N" {% if form.requires_job_training == "N" %}selected{% endif %}>No</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Employment</legend>
+
+            <div class="field">
+              <label for="region_of_employment">Region of employment</label>
+              <select id="region_of_employment" name="region_of_employment" required>
+                <option value="" {% if not form.region_of_employment %}selected{% endif %} disabled>Select a region</option>
+                {% for option in ["Island", "Midwest", "Northeast", "South", "West"] %}
+                <option value="{{ option }}" {% if form.region_of_employment == option %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="choice-row">
+              <div class="field">
+                <label for="full_time_position">Full-time position</label>
+                <select id="full_time_position" name="full_time_position" required>
+                  <option value="" {% if not form.full_time_position %}selected{% endif %} disabled>Select</option>
+                  <option value="Y" {% if form.full_time_position == "Y" %}selected{% endif %}>Yes</option>
+                  <option value="N" {% if form.full_time_position == "N" %}selected{% endif %}>No</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="unit_of_wage">Unit of wage</label>
+                <p id="wage-unit-help" class="hint">Hour, week, month, or year. The value is not rescaled.</p>
+                <select id="unit_of_wage" name="unit_of_wage" aria-describedby="wage-unit-help" required>
+                  <option value="" {% if not form.unit_of_wage %}selected{% endif %} disabled>Select a unit</option>
+                  {% for option in ["Hour", "Week", "Month", "Year"] %}
+                  <option value="{{ option }}" {% if form.unit_of_wage == option %}selected{% endif %}>{{ option }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+
+            <div class="choice-row">
+              <div class="field">
+                <label for="prevailing_wage">Prevailing wage</label>
+                <p id="wage-help" class="hint">Wage recorded for the petition, in the selected unit.</p>
+                <input id="prevailing_wage" name="prevailing_wage" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" aria-describedby="wage-help" required value="{{ form.prevailing_wage or '' }}">
+              </div>
+              <div class="field">
+                <label for="no_of_employees">Number of employees</label>
+                <p id="employees-help" class="hint">Employer headcount. New requests must be 1 or greater.</p>
+                <input id="no_of_employees" name="no_of_employees" type="number" inputmode="numeric" min="1" max="1000000" step="1" aria-describedby="employees-help" required value="{{ form.no_of_employees or '' }}">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Employer</legend>
+            <div class="field">
+              <label for="company_age">Company age</label>
+              <p id="age-help" class="hint">Years since the employer was established. Training derives this from the reference year minus the year of establishment.</p>
+              <input id="company_age" name="company_age" type="number" inputmode="numeric" min="0" max="300" step="1" aria-describedby="age-help" required value="{{ form.company_age or '' }}">
+            </div>
+          </fieldset>
+
+          <button id="predict-button" type="submit">Run prediction</button>
+        </form>
+      </section>
+
+      <aside class="panel result-panel" aria-live="polite">
+        <h2>Result</h2>
+        {% if result and result.status == "success" %}
+        <article class="result result-{{ result.label|lower }}">
+          <p class="eyebrow">Model output</p>
+          <p class="result-label">{{ result.label }}</p>
+          <p class="result-code">Class {{ result.prediction }}. Certified is 0 and Denied is 1.</p>
+          {% if result.probability is not none %}
+          <p class="probability">Predicted-class probability <strong>{{ "%.1f"|format(result.probability * 100) }}%</strong></p>
+          <p class="hint">This is the estimator's probability for the predicted class. It is not a calibrated chance of an official outcome.</p>
+          {% endif %}
+        </article>
+        {% elif result and result.status == "error" %}
+        <div class="banner banner-error" role="alert">
+          <p>{{ result.message }}</p>
+        </div>
+        {% else %}
+        <p class="empty-state">Submit the form to score one historical-style petition. No result is shown until the model runs.</p>
+        {% endif %}
+        <p class="disclaimer">{{ disclaimer }}</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Visa Intelligence — ML Prediction Platform. Maintained by Kiran Kumar Reddy. Original workflow by Bappy Ahmed.</p>
+    </footer>
+    <script>
+      document.getElementById("application-form").addEventListener("submit", function () {
+        var button = document.getElementById("predict-button");
+        button.disabled = true;
+        button.textContent = "Scoring application...";
+      });
     </script>
   </body>
 </html>

@@ -52,3 +52,41 @@ oh_columns:
 transform_columns:
   - no_of_employees
   - company_age
+
+# Allowed categories observed in the EasyVisa table. Used by validation and the API.
+domain_values:
+  continent:
+    - Africa
+    - Asia
+    - Europe
+    - North America
+    - Oceania
+    - South America
+  education_of_employee:
+    - High School
+    - "Bachelor's"
+    - "Master's"
+    - Doctorate
+  has_job_experience:
+    - "N"
+    - "Y"
+  requires_job_training:
+    - "N"
+    - "Y"
+  region_of_employment:
+    - Island
+    - Midwest
+    - Northeast
+    - South
+    - West
+  unit_of_wage:
+    - Hour
+    - Month
+    - Week
+    - Year
+  full_time_position:
+    - "N"
+    - "Y"
+  case_status:
+    - Certified
+    - Denied

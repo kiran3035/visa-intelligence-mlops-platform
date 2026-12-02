@@ -1,36 +1,40 @@
+"""AWS session used by the model registry.
+
+Explicit keys are used when both are present. Otherwise boto3 uses the default
+credential chain (environment, shared file, or an instance role). A bucket
+name is still required before any object operation; this module does not
+embed an account or a bucket.
+"""
+
+from __future__ import annotations
+
+import sys
+
 import boto3
-import os
-from us_visa.constants import AWS_SECRET_ACCESS_KEY_ENV_KEY, AWS_ACCESS_KEY_ID_ENV_KEY,REGION_NAME
+
+from us_visa.constants import (
+    AWS_ACCESS_KEY_ID_ENV_KEY,
+    AWS_SECRET_ACCESS_KEY_ENV_KEY,
+    aws_region,
+)
+from us_visa.exception import USvisaException
 
 
 class S3Client:
+    """boto3 S3 client and resource for one region."""
 
-    s3_client=None
-    s3_resource = None
-    def __init__(self, region_name=REGION_NAME):
-        """ 
-        This Class gets aws credentials from env_variable and creates an connection with s3 bucket 
-        and raise exception when environment variable is not set
-        """
+    def __init__(self, region_name: str | None = None) -> None:
+        try:
+            import os
 
-        if S3Client.s3_resource==None or S3Client.s3_client==None:
-            __access_key_id = os.getenv(AWS_ACCESS_KEY_ID_ENV_KEY, )
-            __secret_access_key = os.getenv(AWS_SECRET_ACCESS_KEY_ENV_KEY, )
-            if __access_key_id is None:
-                raise Exception(f"Environment variable: {AWS_ACCESS_KEY_ID_ENV_KEY} is not not set.")
-            if __secret_access_key is None:
-                raise Exception(f"Environment variable: {AWS_SECRET_ACCESS_KEY_ENV_KEY} is not set.")
-        
-            S3Client.s3_resource = boto3.resource('s3',
-                                            aws_access_key_id=__access_key_id,
-                                            aws_secret_access_key=__secret_access_key,
-                                            region_name=region_name
-                                            )
-            S3Client.s3_client = boto3.client('s3',
-                                        aws_access_key_id=__access_key_id,
-                                        aws_secret_access_key=__secret_access_key,
-                                        region_name=region_name
-                                        )
-        self.s3_resource = S3Client.s3_resource
-        self.s3_client = S3Client.s3_client
-        
+            region = region_name or aws_region()
+            access_key = os.getenv(AWS_ACCESS_KEY_ID_ENV_KEY)
+            secret_key = os.getenv(AWS_SECRET_ACCESS_KEY_ENV_KEY)
+            kwargs: dict[str, str] = {"region_name": region}
+            if access_key and secret_key:
+                kwargs["aws_access_key_id"] = access_key
+                kwargs["aws_secret_access_key"] = secret_key
+            self.s3_resource = boto3.resource("s3", **kwargs)
+            self.s3_client = boto3.client("s3", **kwargs)
+        except Exception as exc:
+            raise USvisaException(exc, sys) from exc
