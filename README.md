@@ -1,10 +1,10 @@
-# Visa Intelligence — End-to-End Machine Learning & MLOps Platform
+#  End-to-End Machine Learning & MLOps Platform
 
 Historical classification of US employment-visa petitions, with a reproducible training pipeline, drift checks, a JSON API, and a container image that can be published to AWS.
 
 Maintainer: Kiran Kumar Reddy.
 
-The original project is [entbappy/MLOPs-Production-Ready-Machine-Learning-Project](https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project) by Bappy Ahmed, released under the MIT license. This repository keeps that problem, dataset, and pipeline shape. The engineering changes are listed under [What changed in this version](#what-changed-in-this-version). The upstream notebook's accuracy figure is not a result of this version.
+
 
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB)
 ![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)
