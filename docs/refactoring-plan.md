@@ -1,10 +1,10 @@
 # Refactoring plan
 
 Baseline recorded before implementation, from the upstream snapshot
-`b4ea345e26354899f334622f8bc7c517b661c6fb` (Bappy Ahmed, 16 September 2024).
+`b4ea345e26354899f334622f8bc7c517b661c6fb` (16 September 2024).
 
 This repository was cloned from
-[entbappy/MLOPs-Production-Ready-Machine-Learning-Project](https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project)
+the [upstream repository](https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project)
 because the local workspace was empty. The business problem is unchanged:
 classify historical US employment-visa petition outcomes (`case_status`:
 Certified or Denied) from the public EasyVisa table.

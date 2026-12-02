@@ -9,7 +9,6 @@ description = "End-to-end machine learning and MLOps platform for historical US 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Kiran Kumar Reddy" }]
 keywords = ["mlops", "machine-learning", "visa", "fastapi", "evidently"]
 dependencies = [
   "numpy==1.26.4",

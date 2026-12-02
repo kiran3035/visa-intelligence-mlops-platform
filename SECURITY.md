@@ -2,7 +2,7 @@
 
 ## Reporting
 
-Report a vulnerability privately to the repository maintainer, Kiran Kumar Reddy, through the GitHub security advisory flow on your fork or mirror. Do not open a public issue that includes credentials or an exploit.
+Report a vulnerability privately to the repository maintainer through the GitHub security advisory flow on your fork or mirror. Do not open a public issue that includes credentials or an exploit.
 
 ## What this application is allowed to do
 

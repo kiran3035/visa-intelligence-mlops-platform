@@ -1,10 +1,6 @@
-#  End-to-End Machine Learning & MLOps Platform
+# End-to-End Machine Learning & MLOps Platform
 
 Historical classification of US employment-visa petitions, with a reproducible training pipeline, drift checks, a JSON API, and a container image that can be published to AWS.
-
-Maintainer: Kiran Kumar Reddy.
-
-
 
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB)
 ![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -332,4 +328,4 @@ Read [docs/model_card.md](docs/model_card.md) before citing a metric.
 
 ## License
 
-MIT. Copyright 2024 Bappy Ahmed. Copyright 2026 Kiran Kumar Reddy. See [LICENSE](LICENSE).
+MIT. Copyright 2024 and 2026. See [LICENSE](LICENSE).

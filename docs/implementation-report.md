@@ -1,12 +1,10 @@
 # Implementation report
 
-Maintainer: Kiran Kumar Reddy.
-
 Date of this validation: 1 December 2026.
 
 Branch: `refactor/visa-intelligence`.
 
-Base commit: `b4ea345` (`Update README.md`, Bappy Ahmed, shallow clone of <https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project>).
+Base commit: `b4ea345` (`Update README.md`, shallow clone of <https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project>).
 
 The working tree is uncommitted. Nothing was pushed.
 
@@ -38,7 +36,7 @@ No EasyVisa accuracy figure is published here. The upstream notebook figure that
 
 - `.dockerignore`, `Dockerfile`: Python 3.11 slim image, non-root user, health check, smaller build context.
 - `.gitignore`: secrets, virtual environments, logs, coverage output, and `artifact/`.
-- `LICENSE`: 2026 copyright for Kiran Kumar Reddy added beside the 2024 Bappy Ahmed notice.
+- `LICENSE`: 2026 copyright notice added beside the 2024 copyright notice.
 - `README.md`: portfolio document, four Mermaid diagrams, and the measured test result.
 - `app.py`: health, readiness, model info, form, JSON prediction, and a gated training route.
 - `config/model.yaml`: same candidate grids, with `verbose: 0`, `n_jobs: 1`, and `random_state: 42` on the forest.

@@ -2,8 +2,6 @@
 
 ## 1.0.0
 
-Maintainer: Kiran Kumar Reddy.
-
 This version keeps the EasyVisa classification workflow from the upstream project and replaces the parts that were incorrect, unsafe, or tied to one developer's cloud account.
 
 - The API and the form report class 0 as Certified and class 1 as Denied. The previous form treated class 1 as an approval.
@@ -20,5 +18,5 @@ This version keeps the EasyVisa classification workflow from the upstream projec
 
 ## 0.0.0
 
-Upstream release by Bappy Ahmed.
+Upstream release.
 Original repository: <https://github.com/entbappy/MLOPs-Production-Ready-Machine-Learning-Project>.
